@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Teachers' Day' </title>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --panel:#0f1530;
+      --accent:#5eead4;
+      --accent-2:#a78bfa;
+      --text:#e6f1ff;
+      --muted:#94a3b8;
+      --glass:rgba(255,255,255,0.06);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font:16px/1.6 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+      color:var(--text);
+      background: radial-gradient(10000px 600px at 10% -10%, #1b2756 0%, transparent 60%) ,
+                  radial-gradient(800px 500px at 110% 10%, #1a2e4f 0%, transparent 50%),
+                  var(--bg);
+      overflow-x:hidden;
+    }
+    .container{
+      max-width:1100px;
+      margin:0 auto;
+      padding:28px 16px 80px;
+    }
+    header{ display:grid; gap:18px; grid-template-columns: 1fr; align-items:center; margin-bottom:20px; }
+    .title{ display:flex; flex-wrap:wrap; gap:10px; align-items:end; }
+    .title .atom{ width:40px; height:40px; margin-right:6px; }
+    h1{ margin:0; font-size:clamp(26px, 4vw, 44px); letter-spacing:0.5px; text-shadow: 0 2px 18px rgba(167,139,250,0.35); }
+    p.lead{margin:0; color:var(--muted)}/* Periodic word tiles */
+.tiles{ display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 24px }
+.tile{ width:82px; height:92px; border-radius:16px; position:relative; overflow:hidden;
+  background: linear-gradient(180deg, rgba(94,234,212,0.08), rgba(94,234,212,0.02));
+  outline:1px solid rgba(94,234,212,0.25);
+  box-shadow:0 6px 24px rgba(0,0,0,0.25), inset 0 0 30px rgba(94,234,212,0.08);
+  transition: transform .25s ease, outline-color .25s ease; }
+.tile:hover{ transform: translateY(-4px); outline-color: rgba(167,139,250,0.5); }
+.tile .num{ position:absolute; top:8px; left:10px; font-size:12px; color:var(--muted)}
+.tile .sym{ position:absolute; inset:0; display:grid; place-items:center; font-size:28px; font-weight:700 }
+.tile .name{ position:absolute; bottom:8px; left:10px; font-size:12px; color:var(--muted)}
+
+/* Video card */
+.card{ background: linear-gradient(180deg, rgba(167,139,250,0.08), rgba(12,18,38,0.8)); border:1px solid rgba(167,139,250,0.25);
+  border-radius:24px; overflow:hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.45); }
+.card-head{ padding:14px 16px; display:flex; gap:10px; align-items:center; background:var(--glass); }
+.pill{ font-size:12px; padding:6px 10px; border-radius:999px; background:rgba(94,234,212,0.12); border:1px solid rgba(94,234,212,0.35)}
+.video-wrap{ position:relative; }
+video{ width:100%; display:block; background:#000; aspect-ratio:16/9; }
+.caption{ padding:18px; display:grid; gap:10px; }
+.caption h2{ margin:0; font-size:clamp(18px, 2.9vw, 28px); }
+.meta{ display:flex; flex-wrap:wrap; gap:10px; color:var(--muted); font-size:14px }
+
+/* Lab shelf */
+.shelf{ margin-top:26px; position:relative; height:180px; background: linear-gradient(180deg, rgba(94,234,212,0.06), rgba(167,139,250,0.04));
+  border:1px dashed rgba(94,234,212,0.25); border-radius:20px; overflow:hidden; }
+.bench{ position:absolute; bottom:18px; left:24px; right:24px; height:6px; background:linear-gradient(90deg, rgba(167,139,250,0.5), rgba(94,234,212,0.5)); box-shadow:0 8px 22px rgba(0,0,0,0.35) }
+.glassware{ position:absolute; bottom:24px; left:24px; right:24px; display:flex; justify-content:space-between; align-items:flex-end }
+.bubble{ position:absolute; bottom:12px; width:6px; height:6px; border-radius:50%; background:var(--accent); opacity:.8; animation: rise 3s linear infinite; }
+.bubble:nth-child(2){ left:50%; animation-duration:3.6s }
+.bubble:nth-child(3){ left:70%; animation-duration:2.8s }
+@keyframes rise{ from{ transform: translateY(0); opacity:.8 } to{ transform: translateY(-90px); opacity:0 } }
+
+/* Footer */
+footer{ margin-top:30px; color:var(--muted); font-size:14px; text-align:center }
+a.btn{ display:inline-block; text-decoration:none; color:var(--text); padding:10px 14px; border-radius:12px; border:1px solid rgba(94,234,212,0.35); background:rgba(94,234,212,0.08); }
+.grid{ display:grid; gap:14px }
+.controls{ margin:14px 0; display:flex; flex-wrap:wrap; gap:10px; align-items:center }
+.controls input[type="text"]{ background:rgba(255,255,255,0.06); border:1px solid rgba(94,234,212,0.35); color:var(--text); padding:10px 12px; border-radius:12px; outline:none; min-width:220px }
+.controls input[type="file"]{ color:var(--muted) }
+
+/* ================== INTRO OVERLAY & SCROLL ================== */
+.intro{position:fixed; inset:0; z-index:1000; display:grid; place-items:center; padding:24px; background:
+  radial-gradient(1000px 600px at 15% -10%, rgba(167,139,250,0.15), transparent 60%),
+  radial-gradient(900px 600px at 120% 10%, rgba(94,234,212,0.12), transparent 55%),
+  var(--bg); overflow:hidden;}
+.intro.hidden{animation: fadeOut .8s ease forwards}
+@keyframes fadeOut{ to{ opacity:0; visibility:hidden } }
+.intro-inner{ max-width: 980px; width:100%; text-align:center; }
+.intro h1.big{ font-size:clamp(34px,7vw,80px); margin:0 0 16px; letter-spacing:1px; text-shadow:0 8px 40px rgba(0,0,0,.45) }
+.spark{ font-size:clamp(14px,2.2vw,18px); color:var(--muted); margin-bottom:16px }
+
+.scroll{ margin:0 auto; width:min(90%,820px); perspective:1000px; }
+.scroll-roll{ position:relative; height:auto; transform-origin: top center; border-radius:18px; overflow:hidden; border:1px solid rgba(94,234,212,0.35);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03)),
+    repeating-linear-gradient(0deg, rgba(167,139,250,0.12) 0 2px, transparent 2px 40px),
+    linear-gradient(180deg, rgba(12,18,38,.8), rgba(12,18,38,.65));
+  box-shadow:0 24px 90px rgba(0,0,0,.55), inset 0 0 60px rgba(94,234,212,.06);
+  transform: translateY(-120vh) scaleY(0.1) rotateX(10deg);
+  animation: dropIn .8s cubic-bezier(.2,.8,.2,1) .3s forwards, unroll 1.2s ease .9s forwards; }
+.scroll-top, .scroll-bottom{ height:18px; background: linear-gradient(90deg, rgba(94,234,212,.5), rgba(167,139,250,.5)); opacity:.9 }
+.scroll-body{ padding:24px clamp(16px,3vw,40px) 28px; }
+@keyframes dropIn{ to{ transform: translateY(0) scaleY(0.1) rotateX(0) } }
+@keyframes unroll{ to{ transform: translateY(0) scaleY(1) rotateX(0) } }
+
+.chem-bg{ position:relative }
+.chem-bg:before{ content:""; position:absolute; inset:0; opacity:.16; pointer-events:none; background:
+  radial-gradient(120px 80px at 20% 30%, rgba(94,234,212,1), transparent 60%),
+  radial-gradient(110px 70px at 78% 62%, rgba(167,139,250,1), transparent 60%),
+  url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"320\" height=\"180\" viewBox=\"0 0 320 180\" opacity=\"0.6\"><g fill=\"none\" stroke=\"white\" stroke-opacity=\"0.5\" stroke-width=\"1\"><circle cx=\"30\" cy=\"30\" r=\"10\"/><circle cx=\"60\" cy=\"60\" r=\"8\"/><path d=\"M110 40 l20 0 l10 18 l-10 18 l-20 0 l-10 -18 z\"/><path d=\"M200 80 q20 -20 40 0 t40 0\"/></g></svg>');
+  background-repeat: no-repeat, no-repeat, repeat; background-size: 280px 180px, 260px 160px, 320px 180px; background-position: 10% 22%, 90% 70%, 0 0 }
+
+.scroll-title{ font-weight:800; font-size:clamp(18px,3vw,26px); margin:0 0 10px; letter-spacing:.4px }
+.typed{ min-height: 90px; line-height:1.7; font-size: clamp(14px,2.2vw,18px); color:var(--text); text-align:left }
+.intro-cta{ margin-top:18px; display:flex; justify-content:center }
+.intro-cta .btn{ cursor:pointer }
+
+  </style>
+</head>
+<body>
+  <div class="intro" id="intro">
+    <div class="intro-inner">
+      <h1 class="big">Happy Teachers' Day!</h1>
+      <div class="spark">(Where great mentors are the catalyst ✨)</div>
+      <div class="scroll">
+        <div class="scroll-roll chem-bg" id="scroll">
+          <div class="scroll-top"></div>
+          <div class="scroll-body">
+            <div class="scroll-title">Our Mentor</div>
+            <div class="typed" id="typed"></div>
+          </div>
+          <div class="scroll-bottom"></div>
+        </div>
+      </div>
+      <div class="intro-cta"><a class= id="skipIntro"></a></div>
+    </div>
+  </div>  <div class="container">
+    <header>
+      <div class="title">
+        <svg class="atom" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="32" cy="32" r="4" fill="var(--accent)"/>
+          <ellipse cx="32" cy="32" rx="26" ry="10" stroke="var(--accent)" stroke-width="2"/>
+          <ellipse cx="32" cy="32" rx="10" ry="26" stroke="var(--accent-2)" stroke-width="2"/>
+          <path d="M6 24c7 4 14 6 26 6s19-1 26-6" stroke="var(--accent-2)" stroke-width="2"/>
+        </svg>
+        <h1>Happy Tribute</h1>
+      </div>
+      <p class="lead">A sleek, single‑file html page 4u sir.</p>
+    </header><div class="tiles" role="list" aria-label="Periodic tiles">
+  <div class="tile" role="listitem"><span class="num">52</span><span class="sym">Te</span><span class="name">Tellurium</span></div>
+  <div class="tile" role="listitem"><span class="num">53</span><span class="sym">Ac</span><span class="name">Actinium</span></div>
+  <div class="tile" role="listitem"><span class="num">1</span><span class="sym">H</span><span class="name">Hydrogen</span></div>
+  <div class="tile" role="listitem"><span class="num">68</span><span class="sym">Er</span><span class="name">Erbium</span></div>
+</div>
+
+<div class="controls">
+  <input id="teacherName" type="text" placeholder="Sir Anup" />
+  <input id="message" type="text" placeholder="Thank you Sir" />
+ 
+</div>
+
+<section class="card">
+  <div class="card-head">
+    <span class="pill" title="Occasion">Tribute</span>
+  </div>
+
+  <div class="caption">
+    <h2 id="headline">To our amazing teacher Sir Anup</h2>
+    <p id="subline">Happy Teacher’s Day to one of the best teachers I’ve ever had, Sir Anup 🙏✨
+
+You weren’t just a teacher — you were a guide, a mentor, and someone who shaped the way I see life. The lessons you taught me weren’t only from books, but from the way you lived, guided, and cared for us. Those lessons will always stay with me.
+
+Even though you left the school to move ahead in your future, and I also moved on from there, the respect and memories I hold for you never fade. I still remember your words, your teachings, and the values you passed on — they continue to inspire me every day.
+
+I’m truly grateful that I got the chance to learn from you, and I’ll always carry your guidance with me. Wishing you happiness, success, and everything you deserve, Sir.
+
+Thank you for being more than just a teacher ❤️
+
+— Lucky</p>
+  </div>
+</section>
+
+<div class="shelf" aria-hidden="true">
+  <div class="bench"></div>
+  <div class="glassware">
+    <svg width="120" height="110" viewBox="0 0 120 110">
+      <defs>
+        <linearGradient id="liq1" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stop-color="rgba(94,234,212,0.8)"/>
+          <stop offset="100%" stop-color="rgba(94,234,212,0.3)"/>
+        </linearGradient>
+      </defs>
+      <path d="M50 5 h20 v10 l25 65 a8 8 0 0 1 -8 12 H33 a8 8 0 0 1 -8 -12 L50 15 Z" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="2.2"/>
+      <path d="M36 76 h48 a6 6 0 0 1 6 6 v6 H30 v-6 a6 6 0 0 1 6 -6z" fill="url(#liq1)"/>
+    </svg>
+    <svg width="120" height="110" viewBox="0 0 120 110">
+      <defs>
+        <linearGradient id="liq2" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stop-color="rgba(167,139,250,0.9)"/>
+          <stop offset="100%" stop-color="rgba(167,139,250,0.35)"/>
+        </linearGradient>
+      </defs>
+      <path d="M20 15 h80 v65 a10 10 0 0 1 -10 10 H30 a10 10 0 0 1 -10 -10 V15z" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="2.2"/>
+      <path d="M22 68 h76 v10 a8 8 0 0 1 -8 8 H30 a8 8 0 0 1 -8 -8z" fill="url(#liq2)"/>
+    </svg>
+    <svg width="90" height="110" viewBox="0 0 90 110">
+      <defs>
+        <linearGradient id="liq3" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stop-color="rgba(94,234,212,0.9)"/>
+          <stop offset="100%" stop-color="rgba(94,234,212,0.35)"/>
+        </linearGradient>
+      </defs>
+      <path d="M35 10 h20 v70 a10 10 0 0 1 -20 0z" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="2.2"/>
+      <path d="M37 62 h16 v14 a8 8 0 0 1 -16 0z" fill="url(#liq3)"/>
+    </svg>
+  </div>
+  <div class="bubble" style="left:18%"></div>
+  <div class="bubble" style="left:36%"></div>
+  <div class="bubble" style="left:62%"></div>
+</div>
+
+<footer>
+  <div style="margin-top:10px">
+    <a class=" href="#" id="downloadBtn" download="tribute.html"></a>
+  </div>
+</footer>
+
+  </div>  <script>
+    // ===== Page controls (name/message/video/year) =====
+    const nameInput = document.getElementById('teacherName');
+    const msgInput = document.getElementById('message');
+    const headline = document.getElementById('headline');
+    const subline = document.getElementById('subline');
+    const fileInput = document.getElementById('fileInput');
+    const video = document.getElementById('tributeVideo');
+    const downloadBtn = document.getElementById('downloadBtn');
+    
+
+    nameInput?.addEventListener('input', () => {
+      headline.textContent = nameInput.value.trim() ? `To ${nameInput.value.trim()}` : 'To our amazing teacher';
+    });
+    msgInput?.addEventListener('input', () => {
+      subline.textContent = msgInput.value.trim() || 'You catalyze our curiosity and balance our equations of life.';
+    });
+
+    fileInput?.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if(!file) return;
+      const url = URL.createObjectURL(file);
+      setVideoSource(url);
+    });
+
+    document.addEventListener('dragover', (e)=>{ e.preventDefault(); });
+    document.addEventListener('drop', (e)=>{
+      e.preventDefault();
+      const f = e.dataTransfer?.files?.[0];
+      if(f && f.type.startsWith('video/')){ setVideoSource(URL.createObjectURL(f)); }
+    });
+
+    function setVideoSource(src){
+      const existing = video.querySelector('source');
+      if(existing) existing.remove();
+      const s = document.createElement('source');
+      s.src = src; s.type = 'video/mp4';
+      video.appendChild(s);
+      video.muted = false; // let audio play for user videos
+      video.load();
+    }
+
+    downloadBtn?.addEventListener('click', (e)=>{
+      e.preventDefault();
+      const blob = new Blob([document.documentElement.outerHTML], {type:'text/html'});
+      const url = URL.createObjectURL(blob);
+      downloadBtn.href = url; downloadBtn.download = 'tribute.html';
+      // Trigger native download
+      setTimeout(()=> downloadBtn.click(), 0);
+    });
+
+    // ===== Intro typing effect & exit =====
+    const intro = document.getElementById('intro');
+    const typedEl = document.getElementById('typed');
+    const skipBtn = document.getElementById('skipIntro');
+    const tributeSection = document.querySelector('.card');
+
+    const paragraph = `Dear Teacher, like a steady catalyst, you lower the barriers that keep us from understanding. You conserve our curiosity the way the law of conservation does energy—never letting it vanish, only transform into deeper learning. You balance not only chemical equations, but also our confidence and compassion. Thank you for giving us the right reaction conditions: patience (low pressure), warmth (optimal temperature), and plenty of activation smiles.`;
+
+    function typeText(text, el, speed=18){
+      let i=0; el.textContent='';
+      const timer = setInterval(()=>{
+        el.textContent += text[i] || '';
+        i++;
+        if(i>text.length){ clearInterval(timer); endIntroSoon(); }
+      }, speed);
+    }
+
+    function endIntroSoon(){
+      setTimeout(()=>{
+        intro.classList.add('hidden');
+        tributeSection.scrollIntoView({behavior:'smooth', block:'start'});
+      }, 700);
+    }
+
+    window.addEventListener('load', ()=>{
+      setTimeout(()=> typeText(paragraph, typedEl), 1200);
+    });
+
+    skipBtn?.addEventListener('click', ()=>{
+      intro.classList.add('hidden');
+      tributeSection.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  </script></body>
+</html>
